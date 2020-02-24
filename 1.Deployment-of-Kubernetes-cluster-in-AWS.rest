@@ -1,4 +1,5 @@
-[kube_sipecam/imgs/1_SP_SIPECAM_AWS.png](https://github.com/CONABIO/kube_sipecam/blob/master/imgs/1_SP_SIPECAM_AWS.png)
+<img width="500" alt="imagen" src="https://github.com/CONABIO/kube_sipecam/blob/master/imgs/1_SP_SIPECAM_AWS.png">
+
 
 
 Kubernetes
