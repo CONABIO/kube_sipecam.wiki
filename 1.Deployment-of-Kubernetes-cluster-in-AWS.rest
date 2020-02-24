@@ -15,7 +15,7 @@ The nex steps follow `kops`_ and `kops - Kubernetes Operations`_ guides (another
 
 2. Install **same versions** of kops and kubectl. We use a ``t2.micro`` instance with AMI ``Ubuntu 16.04 LTS`` and a role attached to it to install this tools with the next bash script:
  
-**Note: change region in next bash script where you deployed ``t2.micro`` instance
+**Note: change region in next bash script where you deployed ``t2.micro`` instance**
 
 .. code-block:: bash
 
@@ -111,7 +111,8 @@ You can check kops and kubectl versions with:
 
 	
 
-
+.. image:: ../imgs/k8s-dashboard-1.png
+	:width: 400
 
 
 
