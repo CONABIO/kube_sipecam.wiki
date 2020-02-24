@@ -397,7 +397,7 @@ to retrieve token.
 .. image:: imgs/k8s-dashboard-1.png
 	:width: 400
 
-.. image:: ../imgs/k8s-dashboard-2.png
+.. image:: imgs/k8s-dashboard-2.png
 	:width: 400
 
 
