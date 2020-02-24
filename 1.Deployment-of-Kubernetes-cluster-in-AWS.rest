@@ -1,5 +1,5 @@
-.. image::  kube_sipecam/imgs/1_SP_SIPECAM_AWS.png 
-	:width: 400
+[kube_sipecam/imgs/1_SP_SIPECAM_AWS.png](https://github.com/CONABIO/kube_sipecam/blob/master/imgs/1_SP_SIPECAM_AWS.png)
+
 
 Kubernetes
 ==========
