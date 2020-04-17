@@ -243,7 +243,7 @@ Kubernetes dashboard
 
 According to `Kubernetes Dashboard`_ kubernetes dashboard is a general purpose, web-based UI for kubernetes clusters. It allows users to manage applications running in the cluster and troubleshoot them, as well as manage the cluster itself.
 
-Next steps are based on: `Certificate management`_, `Installation`_, `Accessing Dashboard 1.7.X and above`_ and `Creating sample user`_ from kubernetes official documentation and installation of `Certbot for Ubuntu (16.04) xenial`_ and `certbot-dns-route53`_ to generate certificates and access kubernetes dashboard via https.
+Next steps are based on: `Certificate management`_, `Installation`_, `Accessing Dashboard 1.7.X and above`_ and `Creating sample user`_ from kubernetes official documentation and installation of `Certbot for Ubuntu (18.04) bionic`_ and `certbot-dns-route53`_ to generate certificates and access kubernetes dashboard via https.
 
 Install certbot and Route53 plugin for Let's Encrypt client:
 
@@ -251,6 +251,7 @@ Install certbot and Route53 plugin for Let's Encrypt client:
 
 	$sudo apt-get update
 	$sudo apt-get install -y software-properties-common
+        $sudo add-apt-repository universe
 	$sudo add-apt-repository ppa:certbot/certbot
 	$sudo apt-get update
 	$sudo apt-get install -y certbot
@@ -439,15 +440,15 @@ To delete components of kubernetes dashboard:
 
 .. _certbot-dns-route53: https://certbot-dns-route53.readthedocs.io/en/latest/#
 
-.. _Certbot for Ubuntu (16.04) xenial: https://certbot.eff.org/lets-encrypt/ubuntuxenial-other
+.. _Certbot for Ubuntu (18.04) bionic: https://certbot.eff.org/lets-encrypt/ubuntubionic-other
 
 .. _Creating sample user: https://github.com/kubernetes/dashboard/blob/master/docs/user/access-control/creating-sample-user.md 
 
 .. _Accessing Dashboard 1.7.X and above: https://github.com/kubernetes/dashboard/blob/master/docs/user/accessing-dashboard/1.7.x-and-above.md 
 
-.. _Installation: https://github.com/kubernetes/dashboard/wiki/Installation
+.. _Installation: https://github.com/kubernetes/dashboard/blob/master/docs/user/installation.md 
 
-.. _Certificate management: https://github.com/kubernetes/dashboard/wiki/Certificate-management 
+.. _Certificate management: https://github.com/kubernetes/dashboard/blob/master/docs/user/certificate-management.md 
 
 .. _Kubernetes Dashboard: https://github.com/kubernetes/dashboard
 
