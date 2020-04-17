@@ -329,7 +329,7 @@ Retrieve `yaml` to deploy kubernetes dashboard and change some values:
     $sed -i '/args:/a \ \ \ \ \ \ \ \ \ \ \ \ - --tls-key-file=privkey1.pem' recommended.yaml
  
 
-Apply changes ``kubernetes-dashboard.yaml`` :
+Create deployments and services with ``kubernetes-dashboard.yaml`` :
 
 .. code-block:: bash
 
@@ -346,7 +346,7 @@ You can check that containers are running by executing:
 
 .. code-block:: bash
 
-    $kubectl -n kube-system get pods
+    $kubectl -n kubernetes-dashboard get pods
 
 
 To visualize kubernetes-dashboard one possibility is to change type ``ClusterIP`` to ``NodePort`` (see `Accessing Dashboard 1.7.X and above`_) when executing next command:
@@ -354,15 +354,15 @@ To visualize kubernetes-dashboard one possibility is to change type ``ClusterIP`
 
 .. code-block:: bash
 
-	$kubectl edit service kubernetes-dashboard -n kube-system
+	$kubectl edit service kubernetes-dashboard -n kubernetes-dashboard
 
 and get port with:
 
 .. code-block:: bash
 
-	$kubectl get service kubernetes-dashboard -n kube-system
+	$kubectl get service kubernetes-dashboard -n kubernetes-dashboard 
 
-Open port retrieved by last command in masters security group of kubernetes cluster. In your browser type:
+Open port retrieved by last command in masters security group of kubernetes cluster with aws console. In your browser type:
 
 
 ``https://<location>:<port>``
@@ -372,7 +372,7 @@ Documentation of `Creating sample user`_ can be used to access via token generat
 
 .. code-block:: bash
 
-    kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}')
+    kubectl -n kubernetes-dashboard describe secret $(kubectl -n kubernetes-dashboard get secret | grep admin-user | awk '{print $1}')
 
 to retrieve token.	
 
@@ -386,19 +386,15 @@ To scale down components of kubernetes dashboard:
 
 .. code-block:: bash
 
-        $kubectl -n kube-system scale deployments/kubernetes-dashboard --replicas=0
-        $kubectl -n kube-system scale deployments/monitoring-grafana --replicas=0
-        $kubectl -n kube-system scale deployments/heapster --replicas=0
-        $kubectl -n kube-system scale deployments/monitoring-influxdb --replicas=0
+        $kubectl -n kubernetes-dashboard scale deployments/dashboard-metrics-scraper --replicas=0
+        $kubectl -n kubernetes-dashboard scale deployments/kubernetes-dashboard --replicas=0
 
 To scale up components of kubernetes dashboard:
 
 .. code-block:: bash
 
-        $kubectl -n kube-system scale deployments/monitoring-grafana --replicas=1
-        $kubectl -n kube-system scale deployments/heapster --replicas=1
-        $kubectl -n kube-system scale deployments/monitoring-influxdb --replicas=1
-        $kubectl -n kube-system scale deployments/kubernetes-dashboard --replicas=1   
+        $kubectl -n kubernetes-dashboard scale deployments/dashboard-metrics-scraper --replicas=1
+        $kubectl -n kubernetes-dashboard scale deployments/kubernetes-dashboard --replicas=1
 
 To delete components of kubernetes dashboard:
 
@@ -406,23 +402,24 @@ To delete components of kubernetes dashboard:
 
         #delete admin-user created:
 
-        $kubectl -n kube-system delete serviceaccount admin-user
-        $kubectl -n kube-system delete ClusterRoleBinding admin-user
+        $kubectl -n kubernetes-dashboard delete serviceaccount admin-user
+        $kubectl -n kubernetes-dashboard delete ClusterRoleBinding admin-user
 
         #delete dashboard components:
-        $kubectl -n kube-system delete deploy/kubernetes-dashboard 
-        $kubectl -n kube-system delete svc/kubernetes-dashboard
-        $kubectl -n kube-system delete rolebinding kubernetes-dashboard-minimal
-        $kubectl -n kube-system delete role kubernetes-dashboard-minimal
-        $kubectl -n kube-system delete serviceaccount kubernetes-dashboard
-        $kubectl -n kube-system delete secret kubernetes-dashboard-certs kubernetes-dashboard-key-holder
-
-        #delete heapster components:
-        $kubectl -n kube-system delete deploy/heapster
-        $kubectl -n kube-system delete deploy/monitoring-grafana deploy/monitoring-influxdb
-        $kubectl -n kube-system delete svc/heapster svc/monitoring-grafana svc/monitoring-influxdb
-        $kubectl -n kube-system delete serviceaccount heapster
-        $kubectl -n kube-system delete clusterrolebinding heapster
+        $kubectl delete deployment kubernetes-metrics-scraper -n kubernetes-dashboard
+        $kubectl delete deployment kubernetes-dashboard -n kubernetes-dashboard
+        $kubectl delete service dashboard-metrics-scraper -n kubernetes-dashboard
+        $kubectl delete clusterrolebinding kubernetes-dashboard -n kubernetes-dashboard
+        $kubectl delete rolebinding kubernetes-dashboard -n kubernetes-dashboard
+        $kubectl delete clusterrole kubernetes-dashboard -n kubernetes-dashboard
+        $kubectl delete role kubernetes-dashboard -n kubernetes-dashboard
+        $kubectl delete configmap kubernetes-dashboard-settings -n kubernetes-dashboard
+        $kubectl delete secret kubernetes-dashboard-key-holder -n kubernetes-dashboard
+        $kubectl delete secret kubernetes-dashboard-csrf -n kubernetes-dashboard
+        $kubectl delete service kubernetes-dashboard -n kubernetes-dashboard
+        $kubectl delete serviceaccount kubernetes-dashboard -n kubernetes-dashboard
+        $kubectl delete secret kubernetes-dashboard-certs -n kubernetes-dashboard
+        $kubectl delete namespace kubernetes-dashboard -n kubernetes-dashboard
 
 .. Kubernetes references:
 
