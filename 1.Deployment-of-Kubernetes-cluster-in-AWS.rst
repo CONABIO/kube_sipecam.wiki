@@ -224,7 +224,7 @@ This will generate an **AccessKeyId** and **SecretAccessKey** that must be kept 
 
 **¿How do I ssh to an instance of Kubernetes Cluster?**
 
-Using the key-pem already created for the kops user and execute:
+Using the key-pem already created for the kops user execute:
 
 .. code-block:: bash
 
@@ -249,7 +249,6 @@ Install certbot and Route53 plugin for Let's Encrypt client:
 
 .. code-block:: bash
 
-	#Install certbot for ubuntu (16.04) xenial
 	$sudo apt-get update
 	$sudo apt-get install -y software-properties-common
 	$sudo add-apt-repository ppa:certbot/certbot
@@ -320,46 +319,28 @@ Create directory ``certs`` and copy cert and private key:
 	When renewing your certificate the latest ones will be symlinks located: ``letsencrypt/config/live/<location>/``. See `Where are my certificates?`_ 
 	
 
-
-To compute resource usage analysis and monitoring of container clusters `heapster`_ is used (although by this time july 2018 is recommended to migrate to `metrics-server`_ and a third party metrics pipeline to gather Prometheus-format metrics instead.)
-
-.. code-block:: bash
-
-    $git clone https://github.com/kubernetes/heapster.git
-    #We are using some hardcoded version from which we know there will be sucessfull deployment of dashboard
-    $sed -ni 's/heapster-grafana-.*/heapster-grafana-amd64:v4.4.3/;p' heapster/deploy/kube-config/influxdb/grafana.yaml
-    $sed -ni 's/heapster-influxdb-.*/heapster-influxdb-amd64:v1.3.3/;p' heapster/deploy/kube-config/influxdb/influxdb.yaml
-    $sed -ni 's/heapster-.*/heapster-amd64:v1.3.0/;p' heapster/deploy/kube-config/influxdb/heapster.yaml
-
-
-Next steps are based on: `Run Heapster in a Kubernetes cluster with an InfluxDB backend and a Grafana UI`_ 
+Retrieve `yaml` to deploy kubernetes dashboard and change some values:
 
 .. code-block:: bash
 
-	$kubectl create -f heapster/deploy/kube-config/influxdb/
-	$kubectl create -f heapster/deploy/kube-config/rbac/heapster-rbac.yaml
-
-Establish certs that will be used by kubernetes dashboard in ``kubernetes-dashboard.yaml``:
-
-.. code-block:: bash
-
-    $curl -O https://raw.githubusercontent.com/kubernetes/dashboard/master/src/deploy/recommended/kubernetes-dashboard.yaml
-    $sed -ni 's/- --auto-generate-certificates/#- --auto-generate-certificates/;p' kubernetes-dashboard.yaml
-    $sed -i '/args:/a \ \ \ \ \ \ \ \ \ \ - --tls-cert-file=fullchain1.pem' kubernetes-dashboard.yaml
-    $sed -i '/args:/a \ \ \ \ \ \ \ \ \ \ - --tls-key-file=privkey1.pem' kubernetes-dashboard.yaml
-
-Create kubernetes secret:
-
-.. code-block:: bash
-
-	$kubectl create secret generic kubernetes-dashboard-certs --from-file=certs -n kube-system  
-  
+    $curl -O https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-rc5/aio/deploy/recommended.yaml
+    $sed -ni 's/- --auto-generate-certificates/#- --auto-generate-certificates/;p' recommended.yaml
+    $sed -i '/args:/a \ \ \ \ \ \ \ \ \ \ \ \ - --tls-cert-file=fullchain1.pem' recommended.yaml
+    $sed -i '/args:/a \ \ \ \ \ \ \ \ \ \ \ \ - --tls-key-file=privkey1.pem' recommended.yaml
+ 
 
 Apply changes ``kubernetes-dashboard.yaml`` :
 
 .. code-block:: bash
 
-	$kubectl apply -f kubernetes-dashboard.yaml
+	$kubectl apply -f recommended.yaml 
+
+Delete `certs` and recreate secrets using the `.pem` that we created with `certbot`:
+
+.. code-block:: bash
+
+        $kubectl delete secret kubernetes-dashboard-certs -n kubernetes-dashboard
+        $kubectl create secret generic kubernetes-dashboard-certs --from-file=certs -n kubernetes-dashboard
 
 You can check that containers are running by executing:
 
