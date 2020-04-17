@@ -443,7 +443,7 @@ To delete components of kubernetes dashboard:
 
 .. _Creating sample user: https://github.com/kubernetes/dashboard/blob/master/docs/user/access-control/creating-sample-user.md 
 
-.. _Accessing Dashboard 1.7.X and above: https://github.com/kubernetes/dashboard/wiki/Accessing-Dashboard---1.7.X-and-above
+.. _Accessing Dashboard 1.7.X and above: https://github.com/kubernetes/dashboard/blob/master/docs/user/accessing-dashboard/1.7.x-and-above.md 
 
 .. _Installation: https://github.com/kubernetes/dashboard/wiki/Installation
 
