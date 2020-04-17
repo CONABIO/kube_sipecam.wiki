@@ -14,7 +14,7 @@ Cluster creation
 The nex steps follow `kops`_ and `kops - Kubernetes Operations`_ guides (another guide: `Step Zero Kubernetes on AWS`_).
 
 
-1. Configure a domain and a subdomain with their respective hosted zones. For the following description `Route 53`_ service of AWS was used to create domain ``conabio-route53.net`` and subdomain ``antares3.conabio-route53.net``. Also a **gossip based Kubernetes cluster** can be used instead (see for example this `issue`_ and this `entry of blog`_).
+1. Configure a domain and a subdomain with their respective hosted zones. For the following description `Route 53`_ service of AWS was used to create domain ``conabio-route53.net`` and subdomain ``antares3.conabio-route53.net``. Also a **gossip based Kubernetes cluster** can be used instead (see for example this `issue`_ ).
 
 2. Install **same versions** of kops and kubectl. You can use a ``t2.micro`` ec2 instance with AMI ``Ubuntu 18.04 LTS`` and a role attached to it with ``AmazonEc2FullAccess`` to install this tools and label it with the next bash script:
  
@@ -477,8 +477,6 @@ To delete components of kubernetes dashboard:
 .. _kops: https://kubernetes.io/docs/setup/custom-cloud/kops/
 
 .. _Route 53: https://aws.amazon.com/route53/?nc1=h_ls
-
-.. _entry of blog: http://blog.arungupta.me/gossip-kubernetes-aws-kops/
 
 .. _issue: https://github.com/kubernetes/kops/issues/2858  
 
