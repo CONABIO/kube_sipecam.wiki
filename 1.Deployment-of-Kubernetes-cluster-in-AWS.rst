@@ -294,7 +294,7 @@ Generate certificate for the <location> (remove https if it's the case, just the
 		 --non-interactive	
 
 .. note::
-    Also you need to have some symlinks created under directory: ```letsencrypt/config/live/<location>```:
+    Also you need to have some symlinks created under directory: ``letsencrypt/config/live/<location>``:
 
     .. code-block:: bash
 
